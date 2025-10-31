@@ -1,0 +1,159 @@
+/* Wrapper */
+@utility aion-input-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Base */
+@utility aion-input {
+  appearance: none;
+  width: 100%;
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  border: 1px solid var(--ds-color-muted);
+  border-radius: var(--ds-radius-md);
+  caret-color: var(--aion-accent, var(--ds-color-primary));
+  transition: background-color var(--ds-transition-base) var(--ds-ease-standard),
+    border-color var(--ds-transition-base) var(--ds-ease-standard),
+    color var(--ds-transition-base) var(--ds-ease-standard);
+  height: var(--ds-field-h);
+  padding-inline: var(--ds-space-3);
+
+  &::placeholder {
+    color: var(--ds-color-text-muted);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--ds-color-text) 10%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-ring);
+    outline-offset: 2px;
+    border-color: var(--ds-color-ring);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-color: color-mix(
+      in oklab,
+      var(--ds-color-surface) 92%,
+      var(--ds-color-muted) 8%
+    );
+  }
+
+  &[readonly] {
+    cursor: default;
+    background-color: color-mix(
+      in oklab,
+      var(--ds-color-surface) 94%,
+      var(--ds-color-muted) 6%
+    );
+  }
+
+  /* Invalid via ARIA (utama) + compat class */
+  &[aria-invalid="true"],
+  &.is-invalid {
+    border-color: var(--ds-color-danger);
+  }
+
+  &.with-leading {
+    --input-slot-leading-size: 1.5rem;
+    padding-inline-start: calc(var(--input-slot-leading-size) + 0.5rem);
+  }
+  &.with-trailing {
+    --input-slot-trailing-size: 1.5rem;
+    padding-inline-end: calc(var(--input-slot-trailing-size) + 0.5rem);
+  }
+
+  /* Number spinner reset */
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  &[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Sizes (padding/font only; height ikut --ds-field-h) */
+@utility aion-input-size-sm {
+  font-size: var(--ds-text-sm);
+  padding-inline: var(--ds-space-3);
+}
+@utility aion-input-size-md {
+  font-size: var(--ds-text-sm);
+  padding-inline: var(--ds-space-4);
+}
+@utility aion-input-size-lg {
+  font-size: var(--ds-text-md);
+  padding-inline: var(--ds-space-5);
+}
+
+/* Variants */
+@utility aion-input-variant-outline {
+  --aion-input-border: var(--ds-color-muted);
+}
+@utility aion-input-variant-solid {
+  background: color-mix(
+    in srgb,
+    var(--ds-color-surface) 98%,
+    var(--aion-accent, var(--ds-color-primary)) 2%
+  );
+  border-color: color-mix(in srgb, var(--ds-color-muted) 65%, transparent);
+}
+@utility aion-input-variant-soft {
+  background: color-mix(
+    in srgb,
+    var(--aion-accent, var(--ds-color-primary)) 4%,
+    var(--ds-color-surface)
+  );
+  border-color: transparent;
+}
+@utility aion-input-variant-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Colors */
+@utility aion-input-color-primary {
+  --aion-accent: var(--ds-color-primary);
+}
+@utility aion-input-color-secondary {
+  --aion-accent: var(--ds-color-secondary);
+}
+@utility aion-input-color-danger {
+  --aion-accent: var(--ds-color-danger);
+}
+
+/* Icon slots */
+@utility aion-input-leading {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--input-slot-leading-size, 1.25rem);
+  height: var(--input-slot-leading-size, 1.25rem);
+  pointer-events: none;
+  color: var(--ds-color-text-muted);
+}
+@utility aion-input-trailing {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--input-slot-trailing-size, 1.25rem);
+  height: var(--input-slot-trailing-size, 1.25rem);
+  pointer-events: none;
+  color: var(--ds-color-text-muted);
+}

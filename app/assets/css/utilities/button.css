@@ -1,0 +1,89 @@
+/* =======================================
+   AionButton — TailwindCSS v4 utilities (refactor)
+   ======================================= */
+
+@utility aion-button {
+  @apply inline-flex items-center justify-center font-medium rounded-md whitespace-nowrap select-none;
+  transition: background-color var(--ds-transition-base) var(--ds-ease-standard),
+    color var(--ds-transition-base) var(--ds-ease-standard),
+    border-color var(--ds-transition-base) var(--ds-ease-standard),
+    box-shadow var(--ds-transition-fast) var(--ds-ease-standard);
+  height: var(--ds-btn-h);
+  gap: var(--ds-space-2);
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-ring);
+    outline-offset: 2px;
+    box-shadow: var(--ds-shadow-0);
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.03);
+  }
+
+  &:active:not(:disabled) {
+    filter: brightness(0.97);
+    box-shadow: var(--ds-shadow-1);
+  }
+}
+
+/* SIZE */
+@utility aion-button-size-sm {
+  font-size: var(--ds-text-sm);
+  padding-inline: var(--ds-space-3);
+}
+@utility aion-button-size-md {
+  font-size: var(--ds-text-sm);
+  padding-inline: var(--ds-space-4);
+}
+@utility aion-button-size-lg {
+  font-size: var(--ds-text-md);
+  padding-inline: var(--ds-space-5);
+}
+
+/* COLOR */
+@utility aion-button-color-primary {
+  --aion-accent: var(--ds-color-primary);
+  --aion-fg: var(--ds-color-primary-fg);
+}
+@utility aion-button-color-secondary {
+  --aion-accent: var(--ds-color-secondary);
+  --aion-fg: #ffffff;
+}
+@utility aion-button-color-danger {
+  --aion-accent: var(--ds-color-danger);
+  --aion-fg: var(--ds-color-danger-fg);
+}
+@utility aion-button-color-neutral {
+  --aion-accent: var(--ds-color-surface);
+  --aion-fg: var(--ds-color-text);
+}
+
+/* VARIANT */
+@utility aion-button-variant-solid {
+  background: var(--aion-accent);
+  color: var(--aion-fg);
+}
+@utility aion-button-variant-soft {
+  background: color-mix(in oklab, var(--aion-accent) 12%, transparent);
+  color: var(--aion-accent);
+}
+@utility aion-button-variant-outline {
+  background: transparent;
+  border: 1px solid var(--aion-accent);
+  color: var(--aion-accent);
+}
+@utility aion-button-variant-ghost {
+  background: transparent;
+  color: var(--aion-accent);
+}
+@utility aion-button-variant-plain {
+  background: transparent;
+  color: var(--ds-color-text);
+}
